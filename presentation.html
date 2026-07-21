@@ -137,6 +137,25 @@
   .legend{display:flex;gap:28px;justify-content:center;margin-top:22px;font-size:15px;color:var(--ink);font-weight:600;}
   .legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:middle;}
 
+  /* athlete goals (Google Form連携・3層) */
+  .goalgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,26px);
+    max-width:1000px;margin:36px auto 0;text-align:left;}
+  @media(max-width:760px){.goalgrid{grid-template-columns:1fr;}}
+  .goalcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 30px;}
+  .goalcard .gstep{font-size:12px;letter-spacing:.12em;color:var(--cyan);font-weight:700;margin-bottom:18px;}
+  .grow{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:start;
+    padding:13px 0;border-top:1px solid rgba(255,255,255,.07);}
+  .grow:first-of-type{border-top:none;padding-top:2px;}
+  .glabel{font-size:11px;font-weight:700;letter-spacing:.04em;padding:4px 0;border-radius:8px;
+    text-align:center;line-height:1.3;}
+  .glabel.num{color:#8ecbff;background:rgba(42,155,240,.14);}
+  .glabel.tech{color:#c0b4ff;background:rgba(143,123,255,.16);}
+  .glabel.phys{color:#7fe3ff;background:rgba(90,200,250,.14);}
+  .gval{font-size:clamp(14px,1.4vw,17px);color:var(--ink);font-weight:500;line-height:1.65;
+    white-space:pre-wrap;word-break:break-word;}
+  .gval.empty{color:#4a5460;font-weight:500;}
+  .goal-updated{font-size:12px;color:var(--sub);margin-top:24px;}
+
   /* photo / video beats */
   .photobeat{padding:6vh 6vw;}
   .frame{position:relative;width:min(1200px,92vw);aspect-ratio:16/9;border-radius:26px;overflow:hidden;
@@ -345,8 +364,42 @@
   <div class="chapter-num">03</div>
   <div class="eyebrow reveal">PART 3 ｜ 選手本人の目標</div>
   <h2 class="reveal d1">そして、<span class="gradblue">本人の言葉</span>で。</h2>
-  <p class="sub reveal d2">4つの節目それぞれの目標を、遥香選手自身が語ります。<br><span style="color:#4a5460;">［記入担当：伊原遥香（選手） ／ 本人コメントを後日追記］</span></p>
+  <p class="sub reveal d2">4つの節目それぞれの目標を、遥香選手自身が語ります。</p>
   <div class="chapter-line"></div>
+</section>
+
+<!-- ============ 選手本人の目標（Googleフォーム連携・動的表示） ============ -->
+<section id="goal-results">
+  <div class="eyebrow reveal">STEP①〜④ ｜ 伊原遥香選手の目標</div>
+  <h2 class="reveal d1" style="font-size:clamp(26px,4vw,54px);"><span class="gradblue">遥香選手本人</span>が記入</h2>
+  <p class="sub reveal d2">各節目で「数字（順位・スコア）→ 技術 → 体力」の3層で目標を設定。<br>Googleフォームの回答が、ページを開くたびに自動で反映されます。</p>
+  <div class="goalgrid reveal d3">
+    <div class="goalcard">
+      <div class="gstep">STEP① ｜ 2026-27 今シーズン</div>
+      <div class="grow"><span class="glabel num">数字</span><span class="gval empty" id="g1-num">読み込み中…</span></div>
+      <div class="grow"><span class="glabel tech">技術</span><span class="gval empty" id="g1-tech">読み込み中…</span></div>
+      <div class="grow"><span class="glabel phys">体力</span><span class="gval empty" id="g1-phys">読み込み中…</span></div>
+    </div>
+    <div class="goalcard">
+      <div class="gstep">STEP② ｜ 2027-28 前シーズン</div>
+      <div class="grow"><span class="glabel num">数字</span><span class="gval empty" id="g2-num">読み込み中…</span></div>
+      <div class="grow"><span class="glabel tech">技術</span><span class="gval empty" id="g2-tech">読み込み中…</span></div>
+      <div class="grow"><span class="glabel phys">体力</span><span class="gval empty" id="g2-phys">読み込み中…</span></div>
+    </div>
+    <div class="goalcard">
+      <div class="gstep">STEP③ ｜ 2028-29 世界選手権シーズン</div>
+      <div class="grow"><span class="glabel num">数字</span><span class="gval empty" id="g3-num">読み込み中…</span></div>
+      <div class="grow"><span class="glabel tech">技術</span><span class="gval empty" id="g3-tech">読み込み中…</span></div>
+      <div class="grow"><span class="glabel phys">体力</span><span class="gval empty" id="g3-phys">読み込み中…</span></div>
+    </div>
+    <div class="goalcard">
+      <div class="gstep">STEP④ ｜ 2029-30 五輪シーズン</div>
+      <div class="grow"><span class="glabel num">数字</span><span class="gval empty" id="g4-num">読み込み中…</span></div>
+      <div class="grow"><span class="glabel tech">技術</span><span class="gval empty" id="g4-tech">読み込み中…</span></div>
+      <div class="grow"><span class="glabel phys">体力</span><span class="gval empty" id="g4-phys">読み込み中…</span></div>
+    </div>
+  </div>
+  <p class="goal-updated reveal d4" id="goal-updated"></p>
 </section>
 
 <!-- ============ 写真ビート（ポートレート） ============ -->
@@ -462,6 +515,36 @@
     const cio=new IntersectionObserver((es)=>{es.forEach(e=>{ if(e.isIntersecting) play(); });},{threshold:0.35});
     cio.observe(document.getElementById('fitness'));
     setTimeout(play, 4000); // fallback so lines never stay hidden
+  })();
+
+  // ---- athlete goals: fetch from Google Form (via Apps Script Web App / 3層) ----
+  (function(){
+    const API_URL='https://script.google.com/macros/s/AKfycbwrmKoKzD2Fm2lrkmabWJz3eLQ2DXvznQ7bXYhkGIWzueyAofg3D_G8OhZKyfxt4UVECg/exec';
+    const cells=[];
+    for(let s=1;s<=4;s++){ cells.push('g'+s+'-num','g'+s+'-tech','g'+s+'-phys'); }
+    function setAll(msg){
+      cells.forEach(id=>{ const el=document.getElementById(id); if(el){ el.textContent=msg; el.classList.add('empty'); } });
+    }
+    function fill(id,val,emptyMsg){
+      const el=document.getElementById(id); if(!el) return;
+      if(val && String(val).trim()){ el.textContent=val; el.classList.remove('empty'); }
+      else { el.textContent=emptyMsg; el.classList.add('empty'); }
+    }
+    fetch(API_URL)
+      .then(r=>r.json())
+      .then(data=>{
+        const g=data && data.goals;
+        if(!g){ setAll('記入予定'); return; }
+        for(let s=1;s<=4;s++){
+          const st=g['step'+s]||{};
+          fill('g'+s+'-num', st.num, '記入予定');
+          fill('g'+s+'-tech', st.tech, '記入予定');
+          fill('g'+s+'-phys', st.phys, '記入予定');
+        }
+        const upd=document.getElementById('goal-updated');
+        if(upd && g.timestamp){ upd.textContent='最終更新：'+g.timestamp; }
+      })
+      .catch(()=>{ setAll('取得できませんでした'); });
   })();
 </script>
 </body>
