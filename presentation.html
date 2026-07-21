@@ -372,31 +372,27 @@
 <section id="goal-results">
   <div class="eyebrow reveal">STEP①〜④ ｜ 伊原遥香選手の目標</div>
   <h2 class="reveal d1" style="font-size:clamp(26px,4vw,54px);"><span class="gradblue">遥香選手本人</span>が記入</h2>
-  <p class="sub reveal d2">各節目で「数字（順位・スコア）→ 技術 → 体力」の3層で目標を設定。<br>Googleフォームの回答が、ページを開くたびに自動で反映されます。</p>
+  <p class="sub reveal d2">各節目で「数字（順位・スコア）→ 技術」の2つの視点で目標を設定。<br>Googleフォームの回答が、ページを開くたびに自動で反映されます。</p>
   <div class="goalgrid reveal d3">
     <div class="goalcard">
       <div class="gstep">STEP① ｜ 2026-27 今シーズン</div>
       <div class="grow"><span class="glabel num">数字</span><span class="gval empty" id="g1-num">読み込み中…</span></div>
       <div class="grow"><span class="glabel tech">技術</span><span class="gval empty" id="g1-tech">読み込み中…</span></div>
-      <div class="grow"><span class="glabel phys">体力</span><span class="gval empty" id="g1-phys">読み込み中…</span></div>
     </div>
     <div class="goalcard">
       <div class="gstep">STEP② ｜ 2027-28 前シーズン</div>
       <div class="grow"><span class="glabel num">数字</span><span class="gval empty" id="g2-num">読み込み中…</span></div>
       <div class="grow"><span class="glabel tech">技術</span><span class="gval empty" id="g2-tech">読み込み中…</span></div>
-      <div class="grow"><span class="glabel phys">体力</span><span class="gval empty" id="g2-phys">読み込み中…</span></div>
     </div>
     <div class="goalcard">
       <div class="gstep">STEP③ ｜ 2028-29 世界選手権シーズン</div>
       <div class="grow"><span class="glabel num">数字</span><span class="gval empty" id="g3-num">読み込み中…</span></div>
       <div class="grow"><span class="glabel tech">技術</span><span class="gval empty" id="g3-tech">読み込み中…</span></div>
-      <div class="grow"><span class="glabel phys">体力</span><span class="gval empty" id="g3-phys">読み込み中…</span></div>
     </div>
     <div class="goalcard">
       <div class="gstep">STEP④ ｜ 2029-30 五輪シーズン</div>
       <div class="grow"><span class="glabel num">数字</span><span class="gval empty" id="g4-num">読み込み中…</span></div>
       <div class="grow"><span class="glabel tech">技術</span><span class="gval empty" id="g4-tech">読み込み中…</span></div>
-      <div class="grow"><span class="glabel phys">体力</span><span class="gval empty" id="g4-phys">読み込み中…</span></div>
     </div>
   </div>
   <p class="goal-updated reveal d4" id="goal-updated"></p>
@@ -521,7 +517,7 @@
   (function(){
     const API_URL='https://script.google.com/macros/s/AKfycbwrmKoKzD2Fm2lrkmabWJz3eLQ2DXvznQ7bXYhkGIWzueyAofg3D_G8OhZKyfxt4UVECg/exec';
     const cells=[];
-    for(let s=1;s<=4;s++){ cells.push('g'+s+'-num','g'+s+'-tech','g'+s+'-phys'); }
+    for(let s=1;s<=4;s++){ cells.push('g'+s+'-num','g'+s+'-tech'); }
     function setAll(msg){
       cells.forEach(id=>{ const el=document.getElementById(id); if(el){ el.textContent=msg; el.classList.add('empty'); } });
     }
@@ -539,7 +535,6 @@
           const st=g['step'+s]||{};
           fill('g'+s+'-num', st.num, '記入予定');
           fill('g'+s+'-tech', st.tech, '記入予定');
-          fill('g'+s+'-phys', st.phys, '記入予定');
         }
         const upd=document.getElementById('goal-updated');
         if(upd && g.timestamp){ upd.textContent='最終更新：'+g.timestamp; }
