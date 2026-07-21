@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>伊原遥香 ｜ オリンピックロードマップ</title>
+<style>
+  :root{
+    --bg:#000000;
+    --ink:#f5f5f7;
+    --sub:#86868b;
+    --line:rgba(255,255,255,0.12);
+    --blue:#2a9bf0;
+    --cyan:#5ac8fa;
+    --pink:#ff6ba3;
+    --violet:#8f7bff;
+    --card:#101418;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Yu Gothic UI","Meiryo",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  .progress{position:fixed;top:0;left:0;height:2px;width:0%;
+    background:linear-gradient(90deg,var(--blue),var(--cyan));z-index:100;transition:width .1s linear;}
+
+  section{position:relative;min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;padding:8vh 6vw;overflow:hidden;}
+
+  .eyebrow{font-size:clamp(13px,1.1vw,17px);letter-spacing:.22em;color:var(--sub);
+    font-weight:600;text-transform:uppercase;margin-bottom:26px;}
+
+  h1{font-size:clamp(52px,9vw,150px);font-weight:700;line-height:1.02;letter-spacing:-.02em;}
+  h2{font-size:clamp(30px,5vw,74px);font-weight:700;line-height:1.08;letter-spacing:-.01em;}
+  .lead{font-size:clamp(20px,2.4vw,34px);font-weight:600;color:var(--ink);max-width:20ch;}
+  .sub{font-size:clamp(15px,1.5vw,22px);color:var(--sub);font-weight:500;margin-top:22px;max-width:44ch;}
+
+  .grad{background:linear-gradient(180deg,#ffffff 0%,#d6e6fb 42%,#7fb2ef 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;}
+  .gradblue{background:linear-gradient(120deg,#5ac8fa,#2a9bf0 55%,#8f7bff);
+    -webkit-background-clip:text;background-clip:text;color:transparent;}
+
+  /* hero */
+  #hero{background:
+     radial-gradient(120% 90% at 50% -10%,rgba(42,155,240,.20),transparent 55%),
+     radial-gradient(90% 70% at 50% 120%,rgba(90,200,250,.12),transparent 60%),#000;}
+  #hero h1{margin:6px 0 4px;}
+  .cue{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:2;
+    display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--sub);
+    font-size:12px;letter-spacing:.2em;}
+  .cue .chev{width:22px;height:22px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);
+    transform:rotate(45deg);animation:bounce 1.8s infinite;}
+  @keyframes bounce{0%,100%{transform:rotate(45deg) translate(0,0);opacity:.4}50%{transform:rotate(45deg) translate(4px,4px);opacity:1}}
+
+  /* main video (World Cup footage, click to play with sound) */
+  #wc-video{background:radial-gradient(110% 80% at 50% 10%,rgba(42,155,240,.12),transparent 60%),#000;}
+  .videoframe{position:relative;width:min(1200px,92vw,calc(58vh * 16 / 9));aspect-ratio:16/9;border-radius:26px;overflow:hidden;
+    background:linear-gradient(180deg,#0c1016,#05070b);border:1px solid var(--line);
+    box-shadow:0 50px 120px rgba(0,0,0,.55);}
+  .videoframe video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#000;}
+  .videoframe .ph{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#3a4552;}
+  .videoframe .ph .ic{width:56px;height:56px;border:2px solid #2b3441;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;}
+  .videoframe .ph .t{font-size:15px;letter-spacing:.06em;color:#55606e;font-weight:600;}
+  .playbtn{position:absolute;inset:0;margin:auto;width:clamp(72px,9vw,104px);height:clamp(72px,9vw,104px);
+    border-radius:50%;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    border:1.5px solid rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;
+    cursor:pointer;transition:transform .25s ease,background .25s ease,opacity .3s ease;z-index:2;}
+  .playbtn:hover{transform:scale(1.07);background:rgba(255,255,255,.24);}
+  .playbtn.hide{opacity:0;pointer-events:none;transform:scale(.85);}
+  .playtri{width:0;height:0;border-style:solid;border-width:14px 0 14px 22px;border-color:transparent transparent transparent #fff;margin-left:5px;}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(46px);
+    transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1);}
+  .reveal.show{opacity:1;transform:none;}
+  .d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}.d4{transition-delay:.48s}.d5{transition-delay:.60s}
+
+  /* chapter intro (PART 1/2/3 transitions) */
+  .chapter-num{position:absolute;top:46%;left:50%;transform:translate(-50%,-50%) scale(.72);
+    font-size:34vh;font-weight:800;color:rgba(255,255,255,.045);line-height:1;
+    pointer-events:none;user-select:none;z-index:0;opacity:0;
+    transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1);}
+  .chapter-num.show{opacity:1;transform:translate(-50%,-50%) scale(1);}
+  .chapter-line{position:relative;z-index:1;width:70px;height:3px;
+    background:linear-gradient(90deg,var(--blue),var(--cyan));margin:28px auto 0;
+    transform:scaleX(0);opacity:0;transform-origin:center;
+    transition:transform .9s cubic-bezier(.2,.7,.2,1) .22s,opacity .5s ease .22s;}
+  .chapter-line.show{transform:scaleX(1);opacity:1;}
+
+  /* milestone */
+  .ghost{position:absolute;font-size:52vh;font-weight:800;color:rgba(255,255,255,.035);
+    top:50%;left:50%;transform:translate(-50%,-52%);line-height:1;pointer-events:none;user-select:none;z-index:0;}
+  .mwrap{position:relative;z-index:1;max-width:min(1000px,92vw);}
+  .season{font-size:clamp(14px,1.3vw,19px);letter-spacing:.16em;color:var(--cyan);font-weight:700;margin-bottom:20px;}
+  .mlabel{font-size:clamp(32px,5.4vw,80px);font-weight:700;letter-spacing:-.01em;line-height:1.08;}
+  .mdesc{font-size:clamp(15px,1.5vw,22px);color:var(--sub);margin-top:26px;max-width:32ch;margin-left:auto;margin-right:auto;}
+  .mtag{display:inline-block;margin-bottom:26px;padding:7px 16px;border:1px solid var(--line);border-radius:999px;
+    font-size:13px;letter-spacing:.12em;color:var(--sub);font-weight:600;}
+
+  #s-goal{background:radial-gradient(120% 90% at 50% 120%,rgba(42,155,240,.18),transparent 55%),#000;}
+
+  /* criteria big numbers */
+  .numrow{display:flex;gap:clamp(20px,4vw,72px);flex-wrap:wrap;justify-content:center;margin-top:20px;}
+  .numcard{display:flex;flex-direction:column;align-items:center;}
+  .bignum{font-size:clamp(80px,13vw,190px);font-weight:700;line-height:1;letter-spacing:-.03em;}
+  .numcap{font-size:clamp(15px,1.5vw,22px);color:var(--sub);font-weight:600;margin-top:14px;}
+  .orlabel{color:var(--sub);font-weight:700;font-size:clamp(16px,1.6vw,22px);align-self:center;}
+  .foot{font-size:clamp(12px,1.1vw,15px);color:var(--sub);max-width:60ch;margin-top:52px;line-height:1.7;}
+
+  .two{display:flex;gap:clamp(18px,3vw,48px);flex-wrap:wrap;justify-content:center;align-items:stretch;margin-top:24px;}
+  .cri{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:44px 46px;min-width:280px;}
+  .cri .cap{font-size:14px;color:var(--sub);font-weight:600;margin-bottom:10px;}
+  .cri .big{font-size:clamp(44px,6vw,88px);font-weight:700;letter-spacing:-.02em;line-height:1;}
+  .cri .small{font-size:clamp(15px,1.5vw,20px);color:var(--ink);margin-top:12px;font-weight:600;}
+
+  .reflist{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:34px 40px;max-width:720px;margin:0 auto;text-align:left;}
+  .reflist .item{display:flex;gap:16px;align-items:baseline;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:15px;color:var(--sub);}
+  .reflist .item:last-child{border-bottom:none;}
+  .reflist .item b{color:var(--sub);font-weight:700;flex:0 0 24px;}
+  .reflist .item.hl{color:var(--ink);}
+  .reflist .item.hl b{color:var(--cyan);}
+  .badge-provisional{display:inline-block;margin-left:10px;padding:3px 12px;border:1px solid rgba(255,107,163,.5);border-radius:999px;font-size:11px;letter-spacing:.08em;color:var(--pink);font-weight:700;vertical-align:middle;}
+
+  /* fitness chart */
+  #fitness{background:radial-gradient(110% 80% at 50% 20%,rgba(42,155,240,.10),transparent 60%),#000;}
+  .chartwrap{width:min(1040px,92vw);margin-top:14px;}
+  .chartsvg{width:100%;height:auto;display:block;}
+  .fitline{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;}
+  .fitmark{opacity:0;transition:opacity .6s ease;}
+  .fitmark.show{opacity:1;}
+  .legend{display:flex;gap:28px;justify-content:center;margin-top:22px;font-size:15px;color:var(--ink);font-weight:600;}
+  .legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:middle;}
+
+  /* photo / video beats */
+  .photobeat{padding:6vh 6vw;}
+  .frame{position:relative;width:min(1200px,92vw);aspect-ratio:16/9;border-radius:26px;overflow:hidden;
+    border:1px solid var(--line);background:linear-gradient(180deg,#0c1016,#05070b);
+    display:flex;align-items:center;justify-content:center;}
+  .frame img,.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .ph{display:flex;flex-direction:column;align-items:center;gap:14px;color:#3a4552;}
+  .ph .ic{width:56px;height:56px;border:2px solid #2b3441;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;}
+  .ph .t{font-size:15px;letter-spacing:.06em;color:#55606e;font-weight:600;}
+  .caption{margin-top:22px;color:var(--sub);font-size:14px;}
+
+  .closing{background:radial-gradient(100% 80% at 50% 50%,rgba(42,155,240,.16),transparent 60%),#000;}
+  .closing h2{font-size:clamp(40px,7vw,110px);}
+  .signoff{color:var(--sub);font-size:clamp(14px,1.4vw,20px);margin-top:30px;letter-spacing:.04em;}
+  .divider{width:1px;height:64px;background:linear-gradient(var(--line),transparent);margin:0 auto;}
+  .note{margin-top:34px;font-size:12px;color:#4a5460;letter-spacing:.02em;}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<!-- ============ WORLD CUP 動画（一番最初・クリック再生・音声あり・1回だけ） ============ -->
+<section id="wc-video">
+  <div class="videoframe reveal show" id="videoFrame">
+    <!-- ▼ 動画スロット：assets/wc-hero.mp4 を置くと再生できます -->
+    <video id="wcVideo" playsinline preload="metadata">
+      <source src="assets/wc-hero.mp4" type="video/mp4">
+    </video>
+    <div class="ph" id="novideoMsg"><div class="ic">🎬</div><div class="t">ワールドカップ動画（後日差し替え：assets/wc-hero.mp4）</div></div>
+    <button class="playbtn" id="playBtn" aria-label="再生"><span class="playtri"></span></button>
+  </div>
+  <p class="caption reveal show d1">クリックして再生（音声あり）</p>
+  <div class="cue"><span>SCROLL</span><span class="chev"></span></div>
+</section>
+
+<!-- ============ HERO ============ -->
+<section id="hero">
+  <h1 class="grad reveal d1">伊原遥香</h1>
+  <h2 class="reveal d2" style="color:#f5f5f7;">オリンピックロードマップ</h2>
+  <p class="sub reveal d3">ACL手術からの復帰。<br>2030年 フランス・アルプス冬季五輪へ。</p>
+</section>
+
+<!-- ============ SUMMARY ============ -->
+<section id="summary">
+  <div class="eyebrow reveal">SUMMARY</div>
+  <h2 class="reveal d1">復帰は、<span class="gradblue">順調に</span>進んでいる。</h2>
+  <p class="sub reveal d2">ここから、2030年フランス・アルプス五輪までの道筋を、<br>技術・身体・本人の目標の3つの視点で示します。</p>
+</section>
+
+<!-- ============ ROADMAP INTRO ============ -->
+<section id="roadmap">
+  <div class="chapter-num">01</div>
+  <div class="eyebrow reveal">PART 1 ｜ 技術面ロードマップ</div>
+  <h2 class="reveal d1">五輪から逆算した、<br><span class="gradblue">4つの節目</span>。</h2>
+  <p class="sub reveal d2">今シーズンから2030年へ。一段ずつ、確実に。<br><span style="color:#4a5460;">［記入担当：城勇太（コーチ）］</span></p>
+  <div class="chapter-line"></div>
+</section>
+
+<!-- ============ MILESTONES ============ -->
+<section class="milestone">
+  <div class="ghost">①</div>
+  <div class="mwrap">
+    <div class="mtag reveal">2026-27 ｜ 今シーズン</div>
+    <div class="season reveal d1">STEP ①</div>
+    <div class="mlabel reveal d1">試合復帰と<br>技術の再構築</div>
+    <p class="mdesc reveal d2">怪我前・アジアカップ優勝時の状態へ。ターン・エア・スピードを段階的に戻し、主軸の第1・第2エアを組み立てる。</p>
+  </div>
+</section>
+
+<!-- ============ 目標スコア（①・2025アジアカップ優勝時） ============ -->
+<section id="target-score">
+  <div class="eyebrow reveal">STEP ① ｜ 目標スコア</div>
+  <h2 class="reveal d1">目指すスコアは、<span class="gradblue">ここ</span>。</h2>
+  <p class="sub reveal d2">2025年3月8日、アジアカップ たいら大会（女子決勝）で優勝したときのジャッジスコア。<br>まずはこの数字に並ぶことを、技術面の基準点とする。</p>
+  <div class="two reveal d3" style="margin-top:28px;">
+    <div class="cri"><div class="cap">ターン</div><div class="big gradblue">40.9</div></div>
+    <div class="cri"><div class="cap">エア</div><div class="big gradblue">10.31</div><div class="small">第1エア bG／第2エア bp</div></div>
+    <div class="cri"><div class="cap">スピード</div><div class="big gradblue">15.57</div><div class="small">タイム 25.89秒</div></div>
+  </div>
+  <div class="reveal d4" style="margin-top:22px;display:inline-flex;align-items:center;gap:14px;background:linear-gradient(135deg,#123a63,#0c2340);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:14px 32px;">
+    <span style="color:#cfe0f7;font-size:14px;font-weight:600;letter-spacing:.04em;">総合スコア</span>
+    <span style="color:#fff;font-size:clamp(26px,3vw,38px);font-weight:700;">66.78</span>
+    <span style="color:#cfe0f7;font-size:14px;font-weight:600;">（優勝）</span>
+  </div>
+  <p class="foot reveal d4" style="margin-top:22px;">2025アジアカップ たいら モーグル競技会（女子決勝）より。第1エア＝bG（バックフリップ・トラックドライバー、DD0.920）、第2エア＝bp（バックフリップ・クロス、DD0.810）。</p>
+</section>
+
+<section class="milestone">
+  <div class="ghost">②</div>
+  <div class="mwrap">
+    <div class="mtag reveal">2027-28 ｜ 前シーズン</div>
+    <div class="season reveal d1">STEP ②</div>
+    <div class="mlabel reveal d1">ワールドカップ<br>出場権の獲得</div>
+    <p class="mdesc reveal d2">アジアカップ優勝時の水準へ完全復帰。W杯選考会／アジアカップ総合優勝でW杯出場権を獲得する。</p>
+  </div>
+</section>
+
+<!-- ============ 参考：ワールドカップ選考会 派遣基準（②・仮） ============ -->
+<section id="cri-wc">
+  <div class="eyebrow reveal">STEP ② ｜ ワールドカップ選考会 派遣基準<span class="badge-provisional">仮</span></div>
+  <h2 class="reveal d1">国内WC選考会で、<span class="gradblue">権利</span>をつかむ。</h2>
+  <p class="sub reveal d2">国内開催のワールドカップ（たいら）は、以下の優先順で選手を選出。</p>
+  <div class="reflist reveal d3">
+    <div class="item"><b>A</b>SAJ強化指定Sの選手</div>
+    <div class="item"><b>B</b>WC個人枠を獲得している選手</div>
+    <div class="item"><b>C</b>北米WC遠征に参戦した選手</div>
+    <div class="item"><b>D</b>北米WC選考会で日本人トップ2</div>
+    <div class="item hl"><b>E</b>国内WC選考会で上位各性別2名ずつ</div>
+  </div>
+  <p class="foot reveal d4">国内選考会（2025/26シーズンの例）：長野県選手権／ASIACUP 2026HSC（中止）／北海道選手権。フリースタイルMO・DM総合順位の上位者から選出（同順位はFISポイント→MO成績で判定）。<br>※本基準は2025/26シーズンのものを仮に掲載。対象となる2027-28シーズンの最新基準が発表され次第、差し替え予定。</p>
+</section>
+
+<section class="milestone">
+  <div class="ghost">③</div>
+  <div class="mwrap">
+    <div class="mtag reveal">2028-29 ｜ 世界選手権（中国）</div>
+    <div class="season reveal d1">STEP ③</div>
+    <div class="mlabel reveal d1">五輪選考期間入り<br>世界選手権へ</div>
+    <p class="mdesc reveal d2">W杯でトップ12〜16を狙い、選考基準をクリアして2029年世界選手権（中国・張家口）に出場する。</p>
+  </div>
+</section>
+
+<!-- ============ 世界選手権 出場基準（③） ============ -->
+<section id="cri-worlds">
+  <div class="eyebrow reveal">STEP ③ ｜ 世界選手権 出場基準</div>
+  <h2 class="reveal d1">世界選手権に出るには。</h2>
+  <div class="two">
+    <div class="cri reveal d2">
+      <div class="cap">ワールドカップで</div>
+      <div class="big gradblue">3位以内</div>
+      <div class="small">を 2回以上</div>
+    </div>
+    <div class="orlabel reveal d2">または</div>
+    <div class="cri reveal d3">
+      <div class="cap">W杯ランキング（MO／総合）</div>
+      <div class="big gradblue">30位以内</div>
+      <div class="small">所定時点で</div>
+    </div>
+  </div>
+  <p class="foot reveal d4">モーグル派遣基準（2024/25の例）。2028/29シーズンの基準は未発表ですが、③はこの水準への到達を目標に設計しています。</p>
+</section>
+
+<section class="milestone" id="s-goal">
+  <div class="ghost">④</div>
+  <div class="mwrap">
+    <div class="mtag reveal">2029-30 ｜ 2030年2月</div>
+    <div class="season reveal d1" style="color:var(--violet);">STEP ④ ｜ GOAL</div>
+    <div class="mlabel reveal d1"><span class="gradblue">フランス・アルプス<br>五輪</span></div>
+    <p class="mdesc reveal d2">派遣基準相当の成績を残して代表入りを確定。本番でターン・エア・スピードをピークに、自己ベストの滑りを。</p>
+  </div>
+</section>
+
+<!-- ============ 五輪 出場基準（④） ============ -->
+<section id="cri-oly">
+  <div class="eyebrow reveal">STEP ④ ｜ 五輪 派遣推薦基準</div>
+  <h2 class="reveal d1">五輪に出るには。<br><span class="sub" style="font-size:.42em;font-weight:600;">次のいずれか1つを満たすこと</span></h2>
+  <div class="numrow">
+    <div class="numcard reveal d2"><div class="bignum grad">8</div><div class="numcap">トップ8以内 ×1回</div></div>
+    <div class="numcard reveal d3"><div class="bignum grad">10</div><div class="numcap">トップ10以内 ×2回</div></div>
+    <div class="numcard reveal d4"><div class="bignum grad">12</div><div class="numcap">トップ12以内 ×3回</div></div>
+  </div>
+  <p class="foot reveal d4">五輪前2シーズンのW杯／世界選手権での成績。基準日は五輪直前の1月。2030フランス五輪の基準は未発表ですが、同等水準が求められる見込みです。</p>
+
+  <div class="eyebrow reveal d4" style="margin-top:64px;">目安となるジャッジスコア<span class="badge-provisional">仮</span></div>
+  <div class="two reveal d4" style="margin-top:20px;">
+    <div class="cri"><div class="cap">8位以内 ×1回</div><div class="big gradblue">70〜71</div><div class="small">点が目安</div></div>
+    <div class="cri"><div class="cap">10位以内 ×2回</div><div class="big gradblue">70</div><div class="small">点前後が目安</div></div>
+    <div class="cri"><div class="cap">12位以内 ×3回</div><div class="big gradblue">68〜69</div><div class="small">点が目安</div></div>
+  </div>
+  <p class="foot reveal d4">実際のFISワールドカップ／世界選手権 女子モーグル決勝リザルト12大会（2024/25〜2025/26シーズン）の実データより算出。<br>※ミラノ・コルティナ2026基準に基づく現時点の目安。フランス2030の実際の基準は未発表で、競技レベルの向上に伴いスコア水準は今後さらに上がる可能性がある。</p>
+</section>
+
+<!-- ============ 写真ビート（滑走／大会） ============ -->
+<section class="photobeat">
+  <div class="frame reveal">
+    <!-- ▼ 写真スロット：<img src="assets/action.jpg"> に差し替え -->
+    <div class="ph"><div class="ic">📷</div><div class="t">滑走・大会の写真（後日差し替え）</div></div>
+  </div>
+  <div class="caption reveal d1">コブ／エアの迫力ある一枚を。</div>
+</section>
+
+<!-- ============ 身体づくり（兵頭 理学療法士） ============ -->
+<section id="body-intro">
+  <div class="chapter-num">02</div>
+  <div class="eyebrow reveal">PART 2 ｜ 身体・怪我の状態</div>
+  <h2 class="reveal d1">技術を支えるのは、<br><span class="gradblue">戻ってくる身体</span>。</h2>
+  <p class="sub reveal d2">ACLからの回復は、感覚ではなく数値で捉える。<br><span style="color:#4a5460;">［記入担当：兵頭惇（理学療法士） ／ 詳細は後日追記］</span></p>
+  <div class="chapter-line"></div>
+</section>
+
+<!-- ============ 体力測定グラフ（実データ） ============ -->
+<section id="fitness">
+  <div class="eyebrow reveal">DATA ｜ 左右バランス（Yバランステスト）</div>
+  <h2 class="reveal d1" style="font-size:clamp(26px,4vw,54px);">左右差は、<span class="gradblue">小さく</span>保たれている。</h2>
+  <p class="sub reveal d2">脚の長さに対するリーチ距離の割合（%）。左右の線が近いほど、バランスの良い状態の目安。</p>
+  <div class="chartwrap reveal d2"><div id="chartHost"></div></div>
+  <div class="legend reveal d3">
+    <span><i style="background:#2a9bf0;"></i>右足</span>
+    <span><i style="background:#ff6ba3;"></i>左足</span>
+  </div>
+  <p class="foot reveal d4">実際の体力測定データより。復帰の裏付けとなる客観的な指標として活用します。</p>
+</section>
+
+<!-- ============ 選手本人の目標（遥香） ============ -->
+<section id="goal-athlete">
+  <div class="chapter-num">03</div>
+  <div class="eyebrow reveal">PART 3 ｜ 選手本人の目標</div>
+  <h2 class="reveal d1">そして、<span class="gradblue">本人の言葉</span>で。</h2>
+  <p class="sub reveal d2">4つの節目それぞれの目標を、遥香選手自身が語ります。<br><span style="color:#4a5460;">［記入担当：伊原遥香（選手） ／ 本人コメントを後日追記］</span></p>
+  <div class="chapter-line"></div>
+</section>
+
+<!-- ============ 写真ビート（ポートレート） ============ -->
+<section class="photobeat">
+  <div class="frame reveal">
+    <!-- ▼ 写真スロット：<img src="assets/portrait.jpg"> に差し替え -->
+    <div class="ph"><div class="ic">📷</div><div class="t">遥香選手のポートレート（後日差し替え）</div></div>
+  </div>
+</section>
+
+<!-- ============ CLOSING ============ -->
+<section class="closing">
+  <div class="eyebrow reveal">2030 · FRANCE</div>
+  <h2 class="reveal d1"><span class="grad">その先へ。</span></h2>
+  <p class="signoff reveal d2">日本代表モーグルスキーチーム</p>
+</section>
+
+<script>
+  // ---- scroll progress ----
+  const bar=document.getElementById('progress');
+  function onScroll(){
+    const h=document.documentElement;
+    const max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+
+  // ---- reveal on scroll ----
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); } });
+  },{threshold:0.22});
+  document.querySelectorAll('.reveal:not(.show), .chapter-num:not(.show), .chapter-line:not(.show)').forEach(el=>io.observe(el));
+
+  // ---- opening (video) section parallax / fade ----
+  const openSec=document.getElementById('wc-video');
+  window.addEventListener('scroll',()=>{
+    const y=window.scrollY;
+    if(y< window.innerHeight){
+      const k=y/window.innerHeight;
+      openSec.style.opacity=String(1-k*0.9);
+    } else {
+      openSec.style.opacity='0.1';
+    }
+  },{passive:true});
+
+  // ---- world cup video: click to play once, with sound ----
+  (function(){
+    const v=document.getElementById('wcVideo');
+    const btn=document.getElementById('playBtn');
+    const msg=document.getElementById('novideoMsg');
+    if(!v||!btn) return;
+    let hasSource=true;
+    v.addEventListener('error',()=>{
+      hasSource=false;
+      msg.style.display='flex';
+      btn.style.display='none';
+    },true);
+    btn.addEventListener('click',()=>{
+      if(!hasSource) return;
+      v.controls=true;
+      v.play();
+      btn.classList.add('hide');
+    });
+    v.addEventListener('pause',()=>{ if(!v.ended) btn.classList.remove('hide'); });
+  })();
+
+  // ---- fitness chart (real data, dark theme, draw-in) ----
+  const FIT=[
+    {d:'23/09',rt:95.5,lt:95.5},
+    {d:'24/05',rt:114.0,lt:110.8},
+    {d:'24/09',rt:100.0,lt:101.5},
+    {d:'25/05',rt:121.7,lt:120.3},
+    {d:'25/09',rt:100.4,lt:104.0},
+  ];
+  (function buildChart(){
+    const host=document.getElementById('chartHost'); if(!host) return;
+    const W=1040,H=470,padL=64,padR=36,padT=42,padB=64;
+    const plotW=W-padL-padR, plotH=H-padT-padB, yMin=80,yMax=130,n=FIT.length;
+    const X=i=>padL+plotW*i/(n-1);
+    const Y=v=>padT+plotH*(1-(v-yMin)/(yMax-yMin));
+    let grid='',glab='';
+    for(let v=80;v<=130;v+=10){const yy=Y(v);
+      grid+=`<line x1="${padL}" y1="${yy}" x2="${W-padR}" y2="${yy}" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>`;
+      glab+=`<text x="${padL-14}" y="${yy+5}" fill="#6b7480" font-size="15" text-anchor="end">${v}</text>`;
+    }
+    const line=k=>FIT.map((p,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(p[k]).toFixed(1)}`).join(' ');
+    const dots=(k,c)=>FIT.map((p,i)=>`<circle class="fitmark" cx="${X(i).toFixed(1)}" cy="${Y(p[k]).toFixed(1)}" r="5.5" fill="${c}" stroke="#000" stroke-width="2"/>`).join('');
+    const xlab=FIT.map((p,i)=>`<text x="${X(i).toFixed(1)}" y="${H-24}" fill="#8a929c" font-size="16" text-anchor="middle">${p.d}</text>`).join('');
+    const svg=`<svg class="chartsvg" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+      ${grid}${glab}
+      <line x1="${padL}" y1="${padT+plotH}" x2="${W-padR}" y2="${padT+plotH}" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"/>
+      <path class="fitline" id="lineRt" d="${line('rt')}" stroke="#2a9bf0"/>
+      <path class="fitline" id="lineLt" d="${line('lt')}" stroke="#ff6ba3"/>
+      ${dots('rt','#2a9bf0')}${dots('lt','#ff6ba3')}
+      ${xlab}
+    </svg>`;
+    host.innerHTML=svg;
+
+    // draw-in setup
+    const paths=host.querySelectorAll('.fitline');
+    const lens=[];
+    paths.forEach(p=>{ try{const L=p.getTotalLength(); lens.push(L);
+      p.style.strokeDasharray=L; p.style.strokeDashoffset=L;
+      p.style.transition='stroke-dashoffset 1.7s cubic-bezier(.3,.7,.2,1)';
+    }catch(e){ lens.push(0); } });
+    const marks=host.querySelectorAll('.fitmark');
+    let played=false;
+    function play(){ if(played) return; played=true;
+      paths.forEach(p=>{ p.style.strokeDashoffset=0; });
+      marks.forEach((m,i)=>{ setTimeout(()=>m.classList.add('show'), 700+i*70); });
+    }
+    const cio=new IntersectionObserver((es)=>{es.forEach(e=>{ if(e.isIntersecting) play(); });},{threshold:0.35});
+    cio.observe(document.getElementById('fitness'));
+    setTimeout(play, 4000); // fallback so lines never stay hidden
+  })();
+</script>
+</body>
+</html>
